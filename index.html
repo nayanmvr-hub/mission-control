@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MISSION CONTROL</h1>
+        <p>Satellite Orbit Simulation & Tracking System</p>
+    </header>
+
+    <main>
+
+        <!-- ORBIT SIMULATION -->
+        <section class="simulation">
+
+            <div class="simulation-heading">
+                <h2>Orbital Visualization</h2>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <canvas id="space"></canvas>
+
+            <div class="legend">
+                <span class="legend-item">
+                    <i class="dot sat1"></i> SAT-01
+                </span>
+                <span class="legend-item">
+                    <i class="dot sat2"></i> SAT-02
+                </span>
+                <span class="legend-item">
+                    <i class="dot sat3"></i> SAT-03
+                </span>
+            </div>
+
+        </section>
+
+        <!-- SATELLITE CONTROLS -->
+        <section class="controls">
+
+            <h2>Satellite Controls</h2>
+
+            <label for="scenarioSelect">Mission Scenario:</label>
+
+            <select id="scenarioSelect">
+                <option value="CUSTOM" selected>Custom Configuration</option>
+                <option value="LEO">LEO — Low Earth Orbit</option>
+                <option value="MEO">MEO — Medium Earth Orbit</option>
+                <option value="GEO">GEO — Geostationary Orbit</option>
+            </select>
+
+            <label for="altitude">
+                Selected Satellite Altitude:
+                <span id="altitudeValue">400</span> km
+            </label>
+
+            <input type="range" id="altitude"
+                min="200" max="40000" step="100" value="400">
+
+            <label for="speed">
+                Simulation Speed:
+                <span id="speedValue">1</span>x
+            </label>
+
+            <input type="range" id="speed"
+                min="1" max="10" value="1">
+
+            <div class="buttons">
+                <button id="pause">Pause</button>
+                <button id="reset">Reset</button>
+            </div>
+
+        </section>
+
+        <!-- SCENARIO OVERVIEW -->
+        <section class="scenario-overview">
+
+            <h2>Scenario Overview</h2>
+
+            <div class="network-overview">
+
+                <div class="overview-item">
+                    <span class="overview-label">Active Scenario</span>
+                    <span class="overview-value" id="overviewScenario">Custom</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Total Satellites</span>
+                    <span class="overview-value" id="overviewSatelliteCount">3</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Altitude Range</span>
+                    <span class="overview-value" id="overviewAltitudeRange">--</span>
+                </div>
+
+            </div>
+
+            <div class="coverage-panel">
+                <h3>Satellite Altitudes</h3>
+
+                <div class="station">
+                    <p>SAT-01: <span id="overviewSat1">--</span> km</p>
+                </div>
+
+                <div class="station">
+                    <p>SAT-02: <span id="overviewSat2">--</span> km</p>
+                </div>
+
+                <div class="station">
+                    <p>SAT-03: <span id="overviewSat3">--</span> km</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MISSION ANALYTICS -->
+        <section class="mission-analytics">
+
+            <h2>Mission Analytics</h2>
+
+            <div class="network-overview">
+
+                <div class="overview-item">
+                    <span class="overview-label">Average Altitude</span>
+                    <span class="overview-value" id="analyticsAverageAltitude">--</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Average Orbital Velocity</span>
+                    <span class="overview-value" id="analyticsAverageVelocity">--</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Highest Satellite</span>
+                    <span class="overview-value" id="analyticsHighestSatellite">--</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Lowest Satellite</span>
+                    <span class="overview-value" id="analyticsLowestSatellite">--</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Mission Runtime</span>
+                    <span class="overview-value" id="analyticsElapsedTime">00:00:00</span>
+                </div>
+
+            </div>
+
+            <!-- MISSION REPORT EXPORT -->
+            <div class="report-export">
+                <button id="exportReport">Export Mission Report (CSV)</button>
+                <p id="exportStatus" role="status" aria-live="polite"></p>
+            </div>
+
+        </section>
+
+        <!-- LIVE TELEMETRY -->
+        <section class="telemetry">
+
+            <h2>Live Telemetry</h2>
+
+            <p>Orbital Speed: <span id="orbitalSpeed">--</span> km/s</p>
+            <p>Orbital Period: <span id="period">--</span> minutes</p>
+            <p>Satellite Status: <span id="status">ACTIVE</span></p>
+            <p>Mission Elapsed Time: <span id="missionTime">00:00:00</span></p>
+
+        </section>
+
+        <!-- SATELLITE INTELLIGENCE -->
+        <section class="satellite-info">
+
+            <h2>Satellite Intelligence</h2>
+
+            <label for="satelliteSelect">Select Satellite:</label>
+
+            <select id="satelliteSelect">
+                <option value="0">SAT-01 — Low Earth Orbit</option>
+                <option value="1">SAT-02 — Medium-altitude Orbit</option>
+                <option value="2">SAT-03 — High-altitude Orbit</option>
+            </select>
+
+            <p>Satellite ID: <span id="satelliteId">SAT-01</span></p>
+            <p>Position X: <span id="positionX">--</span> px</p>
+            <p>Position Y: <span id="positionY">--</span> px</p>
+            <p>Altitude: <span id="satAltitude">--</span> km</p>
+            <p>Velocity: <span id="satVelocity">--</span> km/s</p>
+            <p>Orbital Period: <span id="satPeriod">--</span> min</p>
+            <p>Status: <span id="satStatus">ACTIVE</span></p>
+
+        </section>
+
+        <!-- SATELLITE COMMUNICATION -->
+        <section class="communication">
+
+            <h2>Satellite Communication</h2>
+
+            <p>Satellite: <span id="commSatellite">SAT-01</span></p>
+            <p>Signal Strength: <span id="signalStrength">--</span>%</p>
+
+            <div class="signal-bar">
+                <div id="signalBarFill"></div>
+            </div>
+
+            <p>Connection Status: <span id="connectionStatus">INITIALIZING</span></p>
+            <p>Communication Delay: <span id="commDelay">--</span> ms</p>
+            <p>Signal Interruptions: <span id="interruptions">0</span></p>
+
+        </section>
+
+        <!-- GROUND STATION NETWORK -->
+        <section class="ground-stations">
+
+            <h2>Ground Station Network</h2>
+
+            <div class="network-overview">
+
+                <div class="overview-item">
+                    <span class="overview-label">Active Stations</span>
+                    <span class="overview-value" id="activeStationCount">--</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Best Connected Station</span>
+                    <span class="overview-value" id="bestStationName">--</span>
+                    <span class="overview-label" id="bestStationQuality">--</span>
+                </div>
+
+                <div class="overview-item">
+                    <span class="overview-label">Satellite Coverage</span>
+                    <span class="overview-value" id="satelliteCoverageCount">-- / 3</span>
+                </div>
+
+            </div>
+
+            <!-- SATELLITE COVERAGE MATRIX -->
+            <div class="coverage-panel">
+
+                <h3>Satellite Coverage Matrix</h3>
+
+                <div class="coverage-table-wrapper">
+                    <table class="coverage-table">
+
+                        <thead>
+                            <tr>
+                                <th>Satellite</th>
+                                <th>Hyderabad</th>
+                                <th>London</th>
+                                <th>Singapore</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>SAT-01</td>
+                                <td id="coverage1GS1">--</td>
+                                <td id="coverage1GS2">--</td>
+                                <td id="coverage1GS3">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>SAT-02</td>
+                                <td id="coverage2GS1">--</td>
+                                <td id="coverage2GS2">--</td>
+                                <td id="coverage2GS3">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>SAT-03</td>
+                                <td id="coverage3GS1">--</td>
+                                <td id="coverage3GS2">--</td>
+                                <td id="coverage3GS3">--</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- GS-01: HYDERABAD -->
+            <div class="station">
+
+                <h3>GS-01 — Hyderabad</h3>
+
+                <p>Status: <span id="gsStatus1">INITIALIZING</span></p>
+                <p>Connected Satellite: <span id="gsSatellite1">--</span></p>
+                <p>Elevation: <span id="gsElevation1">--</span></p>
+                <p>Signal Quality: <span id="gsQuality1">--</span></p>
+
+                <div class="station-signal-bar">
+                    <div class="station-signal-fill" id="gsSignalFill1"></div>
+                </div>
+
+            </div>
+
+            <!-- GS-02: LONDON -->
+            <div class="station">
+
+                <h3>GS-02 — London</h3>
+
+                <p>Status: <span id="gsStatus2">INITIALIZING</span></p>
+                <p>Connected Satellite: <span id="gsSatellite2">--</span></p>
+                <p>Elevation: <span id="gsElevation2">--</span></p>
+                <p>Signal Quality: <span id="gsQuality2">--</span></p>
+
+                <div class="station-signal-bar">
+                    <div class="station-signal-fill" id="gsSignalFill2"></div>
+                </div>
+
+            </div>
+
+            <!-- GS-03: SINGAPORE -->
+            <div class="station">
+
+                <h3>GS-03 — Singapore</h3>
+
+                <p>Status: <span id="gsStatus3">INITIALIZING</span></p>
+                <p>Connected Satellite: <span id="gsSatellite3">--</span></p>
+                <p>Elevation: <span id="gsElevation3">--</span></p>
+                <p>Signal Quality: <span id="gsQuality3">--</span></p>
+
+                <div class="station-signal-bar">
+                    <div class="station-signal-fill" id="gsSignalFill3"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MISSION EVENT LOG -->
+        <section class="event-log">
+
+            <div class="event-log-header">
+                <h2>Mission Event Log</h2>
+                <button id="clearLog">Clear Log</button>
+            </div>
+
+            <ul id="eventList"></ul>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="communications.js"></script>
+    <script src="ground-stations.js"></script>
+    <script src="alerts.js"></script>
+
+</body>
+</html>
